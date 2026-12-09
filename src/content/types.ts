@@ -1,0 +1,109 @@
+/**
+ * Content model for the whole site. Every section reads from src/content/*,
+ * so adding a project, book, or song never requires touching components.
+ *
+ * Anything marked `draft: true` shows in `npm run dev` (with a DRAFT badge)
+ * but is left out of production builds. Remove the flag once it's real.
+ */
+
+/** Generated album-style artwork. Pass `image` to use a real picture instead. */
+export interface Art {
+  /** Path under /public (e.g. "/images/books/dune.jpg") or a full URL. */
+  image?: string;
+  /** Gradient colors used when there's no image (and as the page tint). */
+  from: string;
+  to: string;
+  pattern?: "grid" | "rings" | "stripes" | "wave" | "dots" | "plain";
+  /** Big text printed on the generated cover. */
+  label?: string;
+}
+
+export interface ExternalLink {
+  label: string;
+  href: string;
+}
+
+export interface Drafty {
+  draft?: boolean;
+}
+
+export interface Profile {
+  name: string;
+  /** Small badge above the name, like a "verified artist" check. */
+  badge: string;
+  /** The "monthly listeners" line under the name. */
+  stat: string;
+  /** 2–3 conversational sentences. */
+  bio: string[];
+  /** Gradient tint under the header. With a photo, pick colors sampled from it. */
+  hero: Art;
+  /** Full-bleed header photo, like an artist banner. Replaces the avatar circle. */
+  photo?: {
+    src: string;
+    srcSet?: string;
+    alt: string;
+    /** CSS object-position on desktop, e.g. "center 40%". */
+    position?: string;
+    /** CSS object-position on phones; keep yourself in frame when the sides get cropped. */
+    mobilePosition?: string;
+    /** Show the photo in black and white (the tint band turns neutral gray too). */
+    grayscale?: boolean;
+  };
+  /** Optional portrait shown in the header circle (used when there's no photo). */
+  avatar?: string;
+  links: {
+    kind: "github" | "linkedin" | "email" | "resume" | "website";
+    label: string;
+    href: string;
+  }[];
+}
+
+export interface PopularItem extends Drafty {
+  id: string;
+  title: string;
+  subtitle: string;
+  /** The tongue-in-cheek "plays" column. */
+  meta?: string;
+  art: Art;
+  /** Paragraphs for the detail page. */
+  body: string[];
+}
+
+export interface Entry extends Drafty {
+  id: string;
+  title: string;
+  role?: string;
+  org?: string;
+  dates?: string;
+  location?: string;
+  /** One or two sentences shown on the album tracklist. */
+  summary: string;
+  /** Bullet points: what you built, found, or contributed. */
+  highlights?: string[];
+  /** Free-form sections: Context, Architecture, Results, Lessons… */
+  sections?: { heading: string; body: string[] }[];
+  tools?: string[];
+  links?: ExternalLink[];
+  images?: { src: string; alt: string; caption?: string }[];
+  /** Optional per-entry artwork; falls back to the album's. */
+  art?: Art;
+}
+
+export interface Album {
+  id: string;
+  title: string;
+  /** Short line under the cover, like "Album · 2025". */
+  kind: string;
+  description: string;
+  art: Art;
+  entries: Entry[];
+}
+
+export interface MediaItem extends Drafty {
+  id: string;
+  title: string;
+  creator: string;
+  note?: string;
+  href?: string;
+  art: Art;
+}
