@@ -85,6 +85,7 @@ export const discography: Album[] = [
     kind: "Album",
     description: "Research experiences and academic collaborations.",
     art: { from: "#6c4fd6", to: "#1c1240", pattern: "dots", label: "LAB" },
+    detailStyle: "overview",
     entries: [
       {
         id: "mclearn-lab",
@@ -94,7 +95,7 @@ export const discography: Album[] = [
         role: "AI for Intelligent Tutoring Systems Research Assistant",
         dates: "May 2026 – Present",
         location: "Pittsburgh, PA",
-        summary: "I evaluate how well LLM-supported Socratic tutoring works with K-12 students, and build the pipelines that code and score student-tutor conversations.",
+        summary: "I evaluate how well LLM-supported Socratic tutoring works with K-12 students, and build the LLM pipelines that analyze student-tutor conversations.",
         highlights: [
           "Rigorously evaluated LLM-supported Socratic dialogue performance with K-12 students across 10+ dimensions.",
           "Modified and extended a multi-model LLM pipeline calling the OpenAI, Gemini, and Anthropic REST APIs to automatically code 700+ student-tutor conversations.",
