@@ -151,10 +151,12 @@ function CoverCarousel({ album, active, onActive }: { album: Album; active: numb
 function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Entry; index: number; onPick: (i: number) => void }) {
   const tint = songArt(entry, album).from;
   const lyrics = [entry.summary, ...(entry.highlights ?? [])];
+  const tinted = { backgroundColor: `color-mix(in srgb, ${tint} 78%, #000)` };
   const next = album.entries[index + 1];
   const credits = [
     ["Role", entry.role],
-    [entry.org ? "Company" : undefined, entry.org],
+    // Projects use `org` as the project name, so it isn't a company there.
+    [entry.org && album.detailStyle !== "overview" ? "Company" : undefined, entry.org],
     ["Dates", entry.dates],
     ["Location", entry.location],
   ].filter((c): c is [string, string] => Boolean(c[0] && c[1]));
@@ -172,11 +174,36 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
         )}
       </div>
 
-      <Card title="Lyrics" className="" style={{ backgroundColor: `color-mix(in srgb, ${tint} 78%, #000)` }}>
-        <div className="space-y-4 text-2xl leading-snug font-bold tracking-tight sm:text-[1.7rem]">
-          {lyrics.map((line, i) => <p key={i}>{line}</p>)}
-        </div>
-      </Card>
+      {album.detailStyle === "overview" ? (
+        <>
+          <Card title="Overview" className="" style={tinted}>
+            <p className="text-xl leading-snug font-bold tracking-tight sm:text-2xl">{entry.summary}</p>
+          </Card>
+          {(entry.description?.length || entry.highlights?.length) ? (
+            <Card title="Description">
+              <div className="space-y-3 leading-relaxed text-white/85">
+                {entry.description?.map((p, i) => <p key={i}>{p}</p>)}
+              </div>
+              {entry.highlights && entry.highlights.length > 0 && (
+                <ul className={`space-y-2.5 ${entry.description?.length ? "mt-4" : ""}`}>
+                  {entry.highlights.map((h, i) => (
+                    <li key={i} className="flex gap-3 text-white/85">
+                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: tint }} aria-hidden="true" />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Card>
+          ) : null}
+        </>
+      ) : (
+        <Card title="Lyrics" className="" style={tinted}>
+          <div className="space-y-4 text-2xl leading-snug font-bold tracking-tight sm:text-[1.7rem]">
+            {lyrics.map((line, i) => <p key={i}>{line}</p>)}
+          </div>
+        </Card>
+      )}
 
       {entry.sections?.map((s) => (
         <Card key={s.heading} title={s.heading}>

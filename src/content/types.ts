@@ -88,6 +88,8 @@ export interface Entry extends Drafty {
   summary: string;
   /** Bullet points: what you built, found, or contributed. */
   highlights?: string[];
+  /** Paragraphs for the Description card (albums with detailStyle "overview"). */
+  description?: string[];
   /** Free-form sections: Context, Architecture, Results, Lessons… */
   sections?: { heading: string; body: string[] }[];
   tools?: string[];
@@ -104,6 +106,13 @@ export interface Album {
   kind: string;
   description: string;
   art: Art;
+  /**
+   * How each song's details read on the album page:
+   * "lyrics" (default): summary + highlights as big lyric lines.
+   * "overview": an Overview card (summary) and a Description card
+   * (`description` paragraphs, then highlights as bullets).
+   */
+  detailStyle?: "lyrics" | "overview";
   entries: Entry[];
 }
 

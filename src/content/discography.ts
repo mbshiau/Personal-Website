@@ -86,6 +86,7 @@ export const discography: Album[] = [
     kind: "Album",
     description: "Personal, academic, and technical projects.",
     art: { from: "#e0603a", to: "#4a160a", pattern: "grid", label: "BUILD" },
+    detailStyle: "overview",
     entries: [
       {
         id: "verifyvault",
@@ -99,7 +100,7 @@ export const discography: Album[] = [
           "Cut fact-checking latency by 4× by parallelizing claim analysis across multiple concurrent workers.",
         ],
         tools: ["Python", "TypeScript", "FastAPI", "React", "PostgreSQL"],
-        // TODO: add links, e.g. { label: "GitHub", href: "https://github.com/mbshiau/..." }
+        links: [{ label: "GitHub", href: "https://github.com/mbshiau/VerifyVault" }],
         art: { from: "#2e9e6a", to: "#0b2e1f", pattern: "rings", label: "VV" },
       },
       {
@@ -114,7 +115,7 @@ export const discography: Album[] = [
           "Improved initial page load time by 48% by splitting the 878KB House district map out of the main app and loading it only when needed.",
         ],
         tools: ["Python", "TypeScript", "FastAPI", "PostgreSQL"],
-        // TODO: add links, e.g. a live demo or GitHub repo.
+        links: [{ label: "GitHub", href: "https://github.com/mbshiau/Midterms-26-Model" }],
         art: { from: "#3b5bdb", to: "#a61e4d", pattern: "stripes", label: "2026" },
       },
     ],
