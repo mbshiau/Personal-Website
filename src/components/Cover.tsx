@@ -1,4 +1,5 @@
 import type { Art } from "../content";
+import { asset } from "../lib/asset";
 
 const stroke = { stroke: "white", strokeOpacity: 0.16, fill: "none" } as const;
 
@@ -71,7 +72,7 @@ export function Cover({ art, alt = "", className = "", round = false }: CoverPro
     return (
       <div className={base} style={gradient}>
         <img
-          src={art.image}
+          src={asset(art.image)}
           alt={alt}
           loading="lazy"
           decoding="async"

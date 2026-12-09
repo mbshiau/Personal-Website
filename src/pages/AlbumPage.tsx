@@ -6,6 +6,7 @@ import { Cover } from "../components/Cover";
 import { ArrowUpRight, BackIcon } from "../components/Icons";
 import { DraftBadge, useTitle } from "../components/ui";
 import { NotFound } from "./NotFound";
+import { asset } from "../lib/asset";
 
 /** How an entry reads as a song: company as the title, company (or `artist`) as the artist. */
 const songTitle = (e: Entry) => e.org ?? e.title;
@@ -189,7 +190,7 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
         <div className="grid gap-3 sm:grid-cols-2">
           {entry.images.map((img) => (
             <figure key={img.src}>
-              <img src={img.src} alt={img.alt} loading="lazy" decoding="async" className="w-full rounded-2xl" />
+              <img src={asset(img.src)} alt={img.alt} loading="lazy" decoding="async" className="w-full rounded-2xl" />
               {img.caption && <figcaption className="mt-2 text-sm text-muted">{img.caption}</figcaption>}
             </figure>
           ))}
@@ -222,7 +223,7 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
       {entry.links && entry.links.length > 0 && (
         <div className="flex flex-wrap gap-3">
           {entry.links.map((l) => (
-            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer"
+            <a key={l.href} href={asset(l.href)} target="_blank" rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-white px-5 py-2 text-sm font-bold text-black transition hover:scale-[1.03]">
               {l.label} <ArrowUpRight className="h-4 w-4" />
             </a>

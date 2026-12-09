@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import type { Album, Art, MediaItem, Profile } from "../content";
 import { Cover } from "./Cover";
 import { ArrowUpRight, FileIcon, GitHubIcon, GlobeIcon, LinkedInIcon, MailIcon, PlayIcon } from "./Icons";
+import { asset } from "../lib/asset";
 
 export function useTitle(title?: string) {
   useEffect(() => {
@@ -76,7 +77,7 @@ export function ProfileLinks({ links }: { links: Profile["links"] }) {
         return (
           <li key={l.kind}>
             <a
-              href={l.href}
+              href={asset(l.href)}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
               className="inline-flex items-center gap-2 rounded-full border border-white/30 px-4 py-1.5 text-sm font-semibold transition hover:scale-[1.03] hover:border-white"
             >
@@ -196,7 +197,7 @@ export function RichText({ text }: { text: string }) {
     parts.push(
       <a
         key={i}
-        href={href}
+        href={asset(href)}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
         className="font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:text-accent hover:decoration-accent"
       >

@@ -3,6 +3,7 @@ import { useBar, useHeroScroll } from "../components/bar";
 import { albums, books, current, popular, profile, rotation, type MediaItem } from "../content";
 import { Cover } from "../components/Cover";
 import { VerifiedIcon } from "../components/Icons";
+import { asset, assetSrcSet } from "../lib/asset";
 import {
   AlbumCard, CardGrid, DraftBadge, Equalizer, Hero, MediaCard, PlayButton, ProfileLinks, RichText, Section, TrackRow, useTitle,
 } from "../components/ui";
@@ -54,8 +55,8 @@ function PhotoHero() {
       {/* The photo drifts down at under half the scroll speed (parallax) while a dark layer fades in over it. */}
       <div className="absolute inset-0 -z-10 will-change-transform" style={{ transform: "translate3d(0, var(--shift, 0px), 0)" }}>
         <img
-          src={photo.src}
-          srcSet={photo.srcSet}
+          src={asset(photo.src)}
+          srcSet={assetSrcSet(photo.srcSet)}
           sizes="100vw"
           alt={photo.alt}
           fetchPriority="high"
