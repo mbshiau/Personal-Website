@@ -11,6 +11,8 @@ import { asset } from "../lib/asset";
 /** How an entry reads as a song: company as the title, company (or `artist`) as the artist. */
 const songTitle = (e: Entry) => e.org ?? e.title;
 const songArtist = (e: Entry) => e.artist ?? e.org ?? profile.name;
+/** The artist line, or undefined when it would just repeat the song title. */
+const artistLine = (e: Entry) => (songArtist(e) === songTitle(e) ? undefined : songArtist(e));
 const songArt = (e: Entry, album: Album) => e.art ?? { ...album.art, label: undefined };
 
 function Card({ title, action, children, style, className = "bg-elevated" }: {
@@ -155,8 +157,7 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
   const next = album.entries[index + 1];
   const credits = [
     ["Role", entry.role],
-    // Projects use `org` as the project name, so it isn't a company there.
-    [entry.org && album.detailStyle !== "overview" ? "Company" : undefined, entry.org],
+    [entry.org ? "Organization" : undefined, entry.org],
     ["Dates", entry.dates],
     ["Location", entry.location],
   ].filter((c): c is [string, string] => Boolean(c[0] && c[1]));
@@ -168,9 +169,11 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
           {songTitle(entry)}
           <DraftBadge show={entry.draft} />
         </h2>
-        <p className="mt-1 text-lg text-white/70">{songArtist(entry)}</p>
-        {(entry.role || entry.dates) && (
-          <p className="mt-1 text-sm text-white/50">{[entry.role, entry.dates].filter(Boolean).join(" · ")}</p>
+        {artistLine(entry) && <p className="mt-1 text-lg text-white/70">{artistLine(entry)}</p>}
+        {(entry.role || entry.dates || entry.location) && (
+          <p className={`mt-1 ${artistLine(entry) ? "text-sm text-white/50" : "text-lg text-white/70"}`}>
+            {[entry.role, entry.dates, entry.location].filter(Boolean).join(" · ")}
+          </p>
         )}
       </div>
 
@@ -196,6 +199,15 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
               )}
             </Card>
           ) : null}
+          {entry.tools && entry.tools.length > 0 && (
+            <Card title="Skills">
+              <ul className="flex flex-wrap gap-2">
+                {entry.tools.map((t) => (
+                  <li key={t} className="rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-medium">{t}</li>
+                ))}
+              </ul>
+            </Card>
+          )}
         </>
       ) : (
         <Card title="Lyrics" className="" style={tinted}>
@@ -224,7 +236,7 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
         </div>
       )}
 
-      {(credits.length > 0 || (entry.tools && entry.tools.length > 0)) && (
+      {album.detailStyle !== "overview" && (credits.length > 0 || (entry.tools && entry.tools.length > 0)) && (
         <Card title="Credits">
           <dl className="space-y-3">
             {credits.map(([k, v]) => (
@@ -264,7 +276,7 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
             <div className="w-16 shrink-0"><Cover art={songArt(next, album)} alt="" className="!rounded" /></div>
             <div className="min-w-0">
               <p className="truncate text-lg font-semibold">{songTitle(next)}</p>
-              <p className="truncate text-muted">{songArtist(next)}</p>
+              <p className="truncate text-muted">{artistLine(next) ?? next.role ?? next.dates}</p>
             </div>
           </button>
         </Card>

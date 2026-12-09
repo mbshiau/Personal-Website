@@ -14,6 +14,7 @@ export const discography: Album[] = [
     kind: "Album",
     description: "Internships and professional roles.",
     art: { from: "#1ed760", to: "#0a4a24", pattern: "stripes", label: "WORK" },
+    detailStyle: "overview",
     entries: [
       {
         id: "15-112-ta",
@@ -29,7 +30,7 @@ export const discography: Album[] = [
           "Facilitate hands-on labs of 5 students, introducing AI concepts and tools through interactive, exploratory activities.",
           "Host office hours and small group sessions to help students with homework and prepare for quizzes.",
         ],
-        tools: ["Python"],
+        tools: ["Python", "Data structures", "Recursion", "Object-oriented programming", "Teaching & mentoring", "Communication"],
         links: [{ label: "15-112 course site", href: "https://www.cs.cmu.edu/~112/" }],
         // Placeholder cover: replace with art.image when you have one.
         art: { from: "#c41230", to: "#3b0510", pattern: "grid", label: "112" },
@@ -47,8 +48,34 @@ export const discography: Album[] = [
           "Developed an ECG analysis tool that detects 230,000+ heartbeats per recording and calculates heart rate variability metrics.",
           "Scaled the analysis to batch process 30+ epilepsy mouse models, generating CSV reports and time-series visualizations to identify autonomic dysfunction during seizures.",
         ],
-        // TODO: add the tools you used (e.g. Python, pandas, SciPy).
+        // Skills drawn from the resume bullets; add the libraries you used (e.g. Python, pandas, SciPy).
+        tools: ["Python", "NumPy", "Pandas", "Scipy", "Matplotlib", "ETL pipelines", "Time-series visualization"],
         art: { from: "#2f80c9", to: "#0b2440", pattern: "wave", label: "EF" },
+      },
+      {
+        id: "cmu-pre-college-ra",
+        title: "Pre-College Resident Assistant",
+        org: "CMU Pre-College",
+        role: "Resident Assistant",
+        dates: "Summer 2026",
+        location: "Pittsburgh, PA",
+        summary: "I was a Resident Assistant for Carnegie Mellon's Pre-College summer program.",
+        // TODO: add 2–4 bullets for the Description card, e.g. how many students, what you ran.
+        highlights: [],
+        tools: ["Mentorship", "Leadership", "Communication"],
+        art: { from: "#b8892b", to: "#3a2a08", pattern: "stripes", label: "PRE" },
+      },
+      {
+        id: "varsity-tutors",
+        title: "SAT & AP Calculus AB Tutor",
+        org: "Varsity Tutors",
+        role: "SAT & AP Calculus AB Tutor",
+        dates: "Sep 2025 – Jul 2026",
+        summary: "I tutored students in SAT prep and AP Calculus AB through Varsity Tutors.",
+        // TODO: add 2–4 bullets for the Description card, e.g. number of students, score improvements.
+        highlights: [],
+        tools: ["SAT prep", "AP Calculus AB", "Tutoring"],
+        art: { from: "#2bb3a3", to: "#0a3a35", pattern: "dots", label: "VT" },
       },
     ],
   },
