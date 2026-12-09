@@ -182,3 +182,29 @@ export function Equalizer() {
     </span>
   );
 }
+
+/** Renders text with inline [label](url) links. External links open in a new tab. */
+export function RichText({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+  let last = 0;
+  for (const m of text.matchAll(re)) {
+    const i = m.index ?? 0;
+    if (i > last) parts.push(text.slice(last, i));
+    const [, label, href] = m;
+    const external = /^https?:/.test(href);
+    parts.push(
+      <a
+        key={i}
+        href={href}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        className="font-semibold text-white underline decoration-white/40 underline-offset-4 transition hover:text-accent hover:decoration-accent"
+      >
+        {label}
+      </a>,
+    );
+    last = i + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}

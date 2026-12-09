@@ -1,7 +1,9 @@
 import type { Album } from "./types";
 
 /**
- * The discography: one album per major area. Each entry is a "track" with its own page.
+ * The discography: one album per major area. Each entry is a "song": on the album
+ * page the song title is the company (`org`), the artist line is `artist` (or the
+ * company), and the summary + highlights are the lyrics.
  * Albums whose entries are all drafts are hidden in production.
  * The sample entries below are DRAFT templates that show every available field.
  */
@@ -32,6 +34,19 @@ export const discography: Album[] = [
         ],
         tools: ["TypeScript", "React", "PostgreSQL"],
         links: [{ label: "Company site", href: "https://example.com" }],
+        art: { from: "#e07a2e", to: "#5a2a08", pattern: "rings", label: "CO." },
+        draft: true,
+      },
+      {
+        id: "sample-role-2",
+        title: "Data Science Intern",
+        org: "Another Company",
+        role: "Analytics team",
+        dates: "Summer 2025",
+        summary: "What the role was, in one line.",
+        highlights: ["Something you analyzed or built.", "What it led to."],
+        tools: ["Python", "SQL"],
+        art: { from: "#2f80c9", to: "#0b2440", pattern: "grid", label: "AC" },
         draft: true,
       },
     ],
@@ -86,6 +101,16 @@ export const discography: Album[] = [
           { label: "GitHub", href: "https://github.com" },
           { label: "Live demo", href: "https://example.com" },
         ],
+        draft: true,
+      },
+      {
+        id: "sample-project-2",
+        title: "Another Project",
+        role: "Team of 3 · Course project",
+        dates: "Spring 2026",
+        summary: "A smaller entry: just a summary, a couple of highlights, and a link is plenty.",
+        highlights: ["What you built.", "What you'd improve next time."],
+        tools: ["Python"],
         draft: true,
       },
     ],

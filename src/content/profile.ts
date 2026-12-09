@@ -1,14 +1,13 @@
 import type { Profile } from "./types";
 
 export const profile: Profile = {
-  name: "Mark",
-  badge: "Carnegie Mellon University",
+  name: "Mark Shiau",
+  badge: "Verified",
   // TODO: make this yours: major, class year, or a joke stat.
   stat: "Student at Carnegie Mellon University",
-  // TODO: rewrite in your own voice. Keep it 2–3 sentences, not a LinkedIn summary.
+  // Links: write [text](https://url) inside a sentence.
   bio: [
-    "Hi, I'm Mark. I'm a student at Carnegie Mellon, and this is my corner of the internet.",
-    "The albums below cover my work, research, and projects. Everything else is the stuff I can't stop talking about.",
+    "Hey! I’m a second year student at Carnegie Mellon studying Statistics and Machine Learning & Artificial Intelligence. I’m currently a teaching assistant for 15-112 ([Fundamentals of Programming](https://www.cs.cmu.edu/~112/)) and research assistant with the McLearn Lab. Feel free to click though my popular songs to learn a bit more about me personally and to go though my Discography to learn about my work experience, blogs, and future endeavors :)",
   ],
   // Warm wood tones sampled from the header photo.
   hero: { from: "#4a2f1c", to: "#1a120c", pattern: "rings" },
@@ -23,9 +22,9 @@ export const profile: Profile = {
   // avatar: "/images/mark.jpg",
   // Links with an empty href are hidden.
   links: [
-    { kind: "github", label: "GitHub", href: "" }, // e.g. https://github.com/<username>
-    { kind: "linkedin", label: "LinkedIn", href: "" }, // e.g. https://www.linkedin.com/in/<handle>
-    { kind: "email", label: "Email", href: "" }, // e.g. mailto:you@example.com
+    { kind: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/mark-shiau/" },
+    { kind: "github", label: "GitHub", href: "https://github.com/mbshiau" },
+    { kind: "email", label: "Email", href: "mailto:mark.b.shiau@gmail.com" },
     { kind: "resume", label: "Résumé", href: "" }, // e.g. /resume.pdf (put the file in /public)
   ],
 };

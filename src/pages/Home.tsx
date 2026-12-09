@@ -4,7 +4,7 @@ import { albums, books, current, popular, profile, rotation, type MediaItem } fr
 import { Cover } from "../components/Cover";
 import { VerifiedIcon } from "../components/Icons";
 import {
-  AlbumCard, CardGrid, DraftBadge, Equalizer, Hero, MediaCard, PlayButton, ProfileLinks, Section, TrackRow, useTitle,
+  AlbumCard, CardGrid, DraftBadge, Equalizer, Hero, MediaCard, PlayButton, ProfileLinks, RichText, Section, TrackRow, useTitle,
 } from "../components/ui";
 
 function NowList({ label, items }: { label: string; items: MediaItem[] }) {
@@ -131,7 +131,7 @@ export function Home() {
           </div>
           <div className="max-w-2xl space-y-4">
             <div className="space-y-2 text-lg leading-relaxed text-white/90">
-              {profile.bio.map((p, i) => <p key={i}>{p}</p>)}
+              {profile.bio.map((p, i) => <p key={i}><RichText text={p} /></p>)}
             </div>
             <ProfileLinks links={profile.links} />
           </div>

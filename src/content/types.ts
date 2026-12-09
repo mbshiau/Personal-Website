@@ -69,11 +69,19 @@ export interface PopularItem extends Drafty {
   body: string[];
 }
 
+/**
+ * One "song" in an album. On the album page the song title is `org` (falls back
+ * to `title`), the artist line is `artist` (falls back to `org`), and `summary`
+ * plus `highlights` are shown as the lyrics.
+ */
 export interface Entry extends Drafty {
   id: string;
   title: string;
   role?: string;
+  /** Company, lab, or organization. Shown as the song title. */
   org?: string;
+  /** Artist line under the song title. Defaults to `org`. */
+  artist?: string;
   dates?: string;
   location?: string;
   /** One or two sentences shown on the album tracklist. */
