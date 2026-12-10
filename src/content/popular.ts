@@ -2,7 +2,7 @@ import type { PopularItem } from "./types";
 
 /**
  * "Popular" tracks: a quick read on who you are. Keep it to 3–5 strong entries.
- * These are DRAFT templates: replace the text, then delete `draft: true`.
+ * These started as templates: replace the text with your own. Add `draft: true` to hide one from the live site.
  */
 export const popular: PopularItem[] = [
   {
@@ -15,7 +15,6 @@ export const popular: PopularItem[] = [
       "Write one to three short paragraphs here. What's the thing, and why does it keep pulling you back?",
       "A concrete detail or a small story works better than a summary.",
     ],
-    draft: true,
   },
   {
     id: "direction-not-found",
@@ -24,7 +23,6 @@ export const popular: PopularItem[] = [
     meta: "1 time",
     art: { from: "#3a3a3a", to: "#0e0e0e", pattern: "grid", label: "404" },
     body: ["What was the plan, what happened instead, and what did you take from it?"],
-    draft: true,
   },
   {
     id: "a-hill-ill-die-on",
@@ -33,7 +31,6 @@ export const popular: PopularItem[] = [
     meta: "Non-negotiable",
     art: { from: "#4b5fd1", to: "#141a45", pattern: "wave", label: "HILL" },
     body: ["State the opinion in one sentence, then make the case."],
-    draft: true,
   },
   {
     id: "side-quest",
@@ -42,6 +39,5 @@ export const popular: PopularItem[] = [
     meta: "In progress",
     art: { from: "#d9a520", to: "#4a3404", pattern: "dots", label: "SQ" },
     body: ["What is it, how did it start, and where is it now?"],
-    draft: true,
   },
 ];
