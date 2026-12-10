@@ -32,8 +32,7 @@ export const discography: Album[] = [
         ],
         tools: ["Python", "Data structures", "Recursion", "Object-oriented programming", "Teaching & mentoring", "Communication"],
         links: [{ label: "15-112 course site", href: "https://www.cs.cmu.edu/~112/" }],
-        // Placeholder cover: replace with art.image when you have one.
-        art: { from: "#c41230", to: "#3b0510", pattern: "grid", label: "112" },
+        art: { image: "/images/work/112-tas.jpg", from: "#2a6fd1", to: "#173a2a" },
       },
       {
         id: "epifocus",
@@ -50,7 +49,7 @@ export const discography: Album[] = [
         ],
         // Skills drawn from the resume bullets; add the libraries you used (e.g. Python, pandas, SciPy).
         tools: ["Python", "NumPy", "Pandas", "Scipy", "Matplotlib", "ETL pipelines", "Time-series visualization"],
-        art: { from: "#2f80c9", to: "#0b2440", pattern: "wave", label: "EF" },
+        art: { image: "/images/work/epifocus.jpg", from: "#1f6a9a", to: "#0b2440" },
       },
       {
         id: "cmu-pre-college-ra",
@@ -63,7 +62,7 @@ export const discography: Album[] = [
         // TODO: add 2–4 bullets for the Description card, e.g. how many students, what you ran.
         highlights: [],
         tools: ["Mentorship", "Leadership", "Communication"],
-        art: { from: "#b8892b", to: "#3a2a08", pattern: "stripes", label: "PRE" },
+        art: { image: "/images/work/cmu-precollege.jpg", from: "#c41230", to: "#3b0510" },
       },
       {
         id: "varsity-tutors",
@@ -75,7 +74,7 @@ export const discography: Album[] = [
         // TODO: add 2–4 bullets for the Description card, e.g. number of students, score improvements.
         highlights: [],
         tools: ["SAT prep", "AP Calculus AB", "Tutoring"],
-        art: { from: "#2bb3a3", to: "#0a3a35", pattern: "dots", label: "VT" },
+        art: { image: "/images/work/varsity-tutors.jpg", from: "#7a9a1a", to: "#2a3308" },
       },
     ],
   },
@@ -104,7 +103,7 @@ export const discography: Album[] = [
           "Built evaluation scripts to measure agreement, consistency, cost, and latency across workflows.",
         ],
         tools: ["Python", "OpenAI API", "Gemini API", "Anthropic API", "Cohen's kappa"],
-        art: { from: "#7b5ce0", to: "#1c1240", pattern: "dots", label: "ITS" },
+        art: { image: "/images/research/its.jpg", from: "#1e7fd0", to: "#0a1a3a" },
       },
     ],
   },
@@ -129,7 +128,7 @@ export const discography: Album[] = [
         ],
         tools: ["Python", "TypeScript", "FastAPI", "React", "PostgreSQL"],
         links: [{ label: "GitHub", href: "https://github.com/mbshiau/VerifyVault" }],
-        art: { from: "#2e9e6a", to: "#0b2e1f", pattern: "rings", label: "VV" },
+        art: { image: "/images/projects/verifyvault.jpg", from: "#4a55d0", to: "#1c1f4a" },
       },
       {
         id: "midterm-forecast",
@@ -144,7 +143,7 @@ export const discography: Album[] = [
         ],
         tools: ["Python", "TypeScript", "FastAPI", "PostgreSQL"],
         links: [{ label: "GitHub", href: "https://github.com/mbshiau/Midterms-26-Model" }],
-        art: { from: "#3b5bdb", to: "#a61e4d", pattern: "stripes", label: "2026" },
+        art: { image: "/images/projects/midterm-forecast.jpg", from: "#3d6fd6", to: "#7a2030" },
       },
     ],
   },
