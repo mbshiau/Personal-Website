@@ -51,6 +51,12 @@ export const favoriteBooks: MediaItem[] = [
     creator: "Suzanne Collins",
     art: { image: "/images/books/sunrise-on-the-reaping.jpg", from: "#635160", to: "#2e1f2c" },
   },
+  {
+    id: "they-both-die-at-the-end",
+    title: "They Both Die at the End",
+    creator: "Adam Silvera",
+    art: { image: "/images/books/they-both-die-at-the-end.jpg", from: "#1f3fbf", to: "#0b1240" },
+  },
 ];
 
 // Artwork via the iTunes Search API. Links open a Spotify search; swap in the

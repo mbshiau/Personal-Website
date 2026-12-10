@@ -61,7 +61,7 @@ export const discography: Album[] = [
         summary: "I was a Resident Assistant for Carnegie Mellon's Pre-College summer program.",
         // TODO: add 2–4 bullets for the Description card, e.g. how many students, what you ran.
         highlights: [],
-        tools: ["Mentorship", "Leadership", "Communication"],
+        tools: ["Crisis-Management", "Mediation", "Leadership", "Communication"],
         art: { image: "/images/work/cmu-precollege.jpg", from: "#2b3a8f", to: "#0e1433" },
       },
       {

@@ -105,8 +105,7 @@ export function Layout() {
       </main>
       <footer className="mx-auto mt-24 max-w-6xl border-t border-white/10 px-4 py-10 text-sm text-muted sm:px-8">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {profile.name}. Inspired by streaming-app artist pages.</p>
-          <ProfileLinks links={profile.links} />
+          <p>© {new Date().getFullYear()} {profile.name}. Inspired by Spotify.</p>
         </div>
       </footer>
       <ScrollRestoration />
