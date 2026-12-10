@@ -19,7 +19,7 @@ function NowList({ label, items }: { label: string; items: MediaItem[] }) {
         {items.map((item) => {
           const inner = (
             <>
-              <div className="w-14 shrink-0"><Cover art={item.art} alt={`Cover of ${item.title}`} className="!rounded" /></div>
+              <div className="w-14 shrink-0"><Cover art={item.art} alt={`Cover of ${item.title}`} shape="portrait" className="!rounded" /></div>
               <div className="min-w-0">
                 <p className="truncate font-semibold">{item.title}<DraftBadge show={item.draft} /></p>
                 <p className="truncate text-sm text-muted">{item.creator}</p>
@@ -177,7 +177,7 @@ export function Home() {
         {books.length > 0 && (
           <Section id="favorite-books" title="Favorite Books">
             <CardGrid>
-              {books.map((b) => <MediaCard key={b.id} item={b} linkLabel="Learn more" />)}
+              {books.map((b) => <MediaCard key={b.id} item={b} linkLabel="Learn more" shape="portrait" />)}
             </CardGrid>
           </Section>
         )}

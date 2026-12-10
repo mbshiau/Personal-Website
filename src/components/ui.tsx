@@ -146,11 +146,11 @@ export function AlbumCard({ album }: { album: Album }) {
 }
 
 /** Book / song card. Links out when `href` is set. */
-export function MediaCard({ item, linkLabel }: { item: MediaItem; linkLabel: string }) {
+export function MediaCard({ item, linkLabel, shape }: { item: MediaItem; linkLabel: string; shape?: "square" | "portrait" }) {
   const body = (
     <>
-      <Cover art={item.art} alt={`Cover of ${item.title}`} />
-      <p className="mt-3 truncate font-semibold">
+      <Cover art={item.art} alt={`Cover of ${item.title}`} shape={shape} />
+      <p className="mt-3 line-clamp-2 font-semibold">
         {item.title}
         <DraftBadge show={item.draft} />
       </p>

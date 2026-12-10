@@ -60,12 +60,14 @@ interface CoverProps {
   alt?: string;
   className?: string;
   round?: boolean;
+  /** "square" for albums and songs, "portrait" (2:3) for books and posters. */
+  shape?: "square" | "portrait";
 }
 
 /** Square album-style artwork: a real image, or generated gradient art. */
-export function Cover({ art, alt = "", className = "", round = false }: CoverProps) {
-  const shape = round ? "rounded-full" : "rounded-md";
-  const base = `@container relative aspect-square w-full overflow-hidden ${shape} shadow-[0_8px_24px_rgba(0,0,0,0.5)] ${className}`;
+export function Cover({ art, alt = "", className = "", round = false, shape = "square" }: CoverProps) {
+  const corners = round ? "rounded-full" : "rounded-md";
+  const base = `@container relative ${shape === "portrait" ? "aspect-[2/3]" : "aspect-square"} w-full overflow-hidden ${corners} shadow-[0_8px_24px_rgba(0,0,0,0.5)] ${className}`;
   const gradient = { backgroundImage: `linear-gradient(135deg, ${art.from}, ${art.to})` };
 
   if (art.image) {
