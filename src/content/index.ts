@@ -1,4 +1,5 @@
 import { discography as allAlbums } from "./discography";
+import { friends as allFriends } from "./friends";
 import { favoriteBooks, reading, songs, watching } from "./media";
 import { popular as allPopular } from "./popular";
 import type { Drafty } from "./types";
@@ -22,6 +23,7 @@ export const albums = allAlbums
 export const current = { watching: live(watching), reading: live(reading) };
 export const books = live(favoriteBooks);
 export const rotation = live(songs);
+export const friends = live(allFriends);
 
 export const findAlbum = (id?: string) => albums.find((a) => a.id === id);
 export const findPopular = (id?: string) => popular.find((p) => p.id === id);

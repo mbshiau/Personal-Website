@@ -1,11 +1,11 @@
 import { useState, type CSSProperties } from "react";
 import { useBar, useHeroScroll } from "../components/bar";
-import { albums, books, current, popular, profile, rotation, type MediaItem } from "../content";
+import { albums, books, current, friends, popular, profile, rotation, type MediaItem } from "../content";
 import { Cover } from "../components/Cover";
 import { VerifiedIcon } from "../components/Icons";
 import { asset, assetSrcSet } from "../lib/asset";
 import {
-  AlbumCard, CardGrid, DraftBadge, Equalizer, Hero, MediaCard, PlayButton, ProfileLinks, RichText, Section, TrackRow, useTitle,
+  AlbumCard, ArtistCard, CardGrid, DraftBadge, Equalizer, Hero, MediaCard, PlayButton, ProfileLinks, RichText, Section, TrackRow, useTitle,
 } from "../components/ui";
 
 function NowList({ label, items }: { label: string; items: MediaItem[] }) {
@@ -186,6 +186,14 @@ export function Home() {
           <Section id="on-rotation" title="On Rotation">
             <CardGrid>
               {rotation.map((s) => <MediaCard key={s.id} item={s} linkLabel="Listen" />)}
+            </CardGrid>
+          </Section>
+        )}
+
+        {friends.length > 0 && (
+          <Section id="fans-also-like" title="Fans also like">
+            <CardGrid>
+              {friends.map((f) => <ArtistCard key={f.id} friend={f} />)}
             </CardGrid>
           </Section>
         )}

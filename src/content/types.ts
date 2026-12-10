@@ -124,3 +124,14 @@ export interface MediaItem extends Drafty {
   href?: string;
   art: Art;
 }
+
+export interface Friend extends Drafty {
+  id: string;
+  name: string;
+  /** Their website. */
+  href: string;
+  /** Square photo; shown as a circle. */
+  photo: string;
+  /** Line under the name. Defaults to "Artist". */
+  caption?: string;
+}

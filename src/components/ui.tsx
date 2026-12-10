@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from "react";
 import { Link } from "react-router";
-import type { Album, Art, MediaItem, Profile } from "../content";
+import type { Album, Art, Friend, MediaItem, Profile } from "../content";
 import { Cover } from "./Cover";
 import { ArrowUpRight, FileIcon, GitHubIcon, GlobeIcon, LinkedInIcon, MailIcon, PlayIcon } from "./Icons";
 import { asset } from "../lib/asset";
@@ -122,6 +122,10 @@ export function TrackRow({
 const cardCls =
   "group block rounded-lg bg-surface p-3 transition-colors hover:bg-elevated focus-visible:bg-elevated sm:p-4";
 
+/** Transparent until hovered or focused, like Spotify's shelf cards. */
+const shelfCardCls =
+  "group block rounded-lg p-3 transition-colors hover:bg-surface focus-visible:bg-surface sm:p-4";
+
 export function AlbumCard({ album }: { album: Album }) {
   const drafts = album.entries.every((e) => e.draft);
   return (
@@ -164,9 +168,27 @@ export function MediaCard({ item, linkLabel, shape }: { item: MediaItem; linkLab
     </>
   );
   return item.href ? (
-    <a href={item.href} target="_blank" rel="noopener noreferrer" className={cardCls}>{body}</a>
+    <a href={item.href} target="_blank" rel="noopener noreferrer" className={shelfCardCls}>{body}</a>
   ) : (
-    <div className="block rounded-lg bg-surface p-3 sm:p-4">{body}</div>
+    <div className="block rounded-lg p-3 transition-colors hover:bg-surface sm:p-4">{body}</div>
+  );
+}
+
+export function ArtistCard({ friend }: { friend: Friend }) {
+  return (
+    <a href={friend.href} target="_blank" rel="noopener noreferrer" className={shelfCardCls}>
+      <img
+        src={asset(friend.photo)}
+        alt=""
+        loading="lazy"
+        className="aspect-square w-full rounded-full object-cover shadow-[0_8px_24px_rgba(0,0,0,.5)]"
+      />
+      <p className="mt-3 truncate font-semibold">
+        {friend.name}
+        <DraftBadge show={friend.draft} />
+      </p>
+      <p className="truncate text-sm text-muted">{friend.caption ?? "Artist"}</p>
+    </a>
   );
 }
 
