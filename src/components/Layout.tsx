@@ -3,7 +3,6 @@ import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from "react
 import { profile } from "../content";
 import { useBarState, useHeroScroll, BarProvider } from "./bar";
 import { BackIcon, PlayIcon } from "./Icons";
-import { ProfileLinks } from "./ui";
 
 function TopBar() {
   const { pathname, key } = useLocation();
