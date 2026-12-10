@@ -62,7 +62,7 @@ export const discography: Album[] = [
         // TODO: add 2–4 bullets for the Description card, e.g. how many students, what you ran.
         highlights: [],
         tools: ["Mentorship", "Leadership", "Communication"],
-        art: { image: "/images/work/cmu-precollege.jpg", from: "#c41230", to: "#3b0510" },
+        art: { image: "/images/work/cmu-precollege.jpg", from: "#2b3a8f", to: "#0e1433" },
       },
       {
         id: "varsity-tutors",
