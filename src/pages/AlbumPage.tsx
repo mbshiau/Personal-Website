@@ -152,7 +152,7 @@ function CoverCarousel({ album, active, onActive }: { album: Album; active: numb
 
 function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Entry; index: number; onPick: (i: number) => void }) {
   const tint = songArt(entry, album).from;
-  const lyrics = [entry.summary, ...(entry.highlights ?? [])];
+  const lyrics = [entry.summary, ...(entry.highlights ?? [])].filter((l): l is string => Boolean(l));
   const tinted = { backgroundColor: `color-mix(in srgb, ${tint} 78%, #000)` };
   const next = album.entries[index + 1];
   const credits = [
@@ -177,11 +177,30 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
         )}
       </div>
 
-      {album.detailStyle === "overview" ? (
+      {album.detailStyle === "journal" ? (
+        <Card title="Reflection" className="" style={tinted}>
+          {entry.description?.some((p) => p.trim()) ? (
+            <div className="space-y-4 text-[1.05rem] leading-relaxed text-white/90">
+              {entry.description.filter((p) => p.trim()).map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+          ) : (
+            <p className="text-white/60">Reflection coming soon.</p>
+          )}
+        </Card>
+      ) : album.detailStyle === "overview" ? (
         <>
-          <Card title="Overview" className="" style={tinted}>
-            <p className="text-xl leading-snug font-bold tracking-tight sm:text-2xl">{entry.summary}</p>
-          </Card>
+          {entry.summary && (
+            <Card title="Overview" className="" style={tinted}>
+              <p className="text-xl leading-snug font-bold tracking-tight sm:text-2xl">{entry.summary}</p>
+            </Card>
+          )}
+          {entry.motivation?.some((p) => p.trim()) && (
+            <Card title="Why I built it">
+              <div className="space-y-3 leading-relaxed text-white/85">
+                {entry.motivation.filter((p) => p.trim()).map((p, i) => <p key={i}>{p}</p>)}
+              </div>
+            </Card>
+          )}
           {(entry.description?.length || entry.highlights?.length) ? (
             <Card title="Description">
               <div className="space-y-3 leading-relaxed text-white/85">
@@ -236,7 +255,7 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
         </div>
       )}
 
-      {album.detailStyle !== "overview" && (credits.length > 0 || (entry.tools && entry.tools.length > 0)) && (
+      {!album.detailStyle?.match(/^(overview|journal)$/) && (credits.length > 0 || (entry.tools && entry.tools.length > 0)) && (
         <Card title="Credits">
           <dl className="space-y-3">
             {credits.map(([k, v]) => (

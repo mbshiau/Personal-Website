@@ -5,6 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Rebuild daily so On Rotation picks up your latest Spotify top tracks.
+  schedule:
+    - cron: "0 12 * * *"
 
 permissions:
   contents: read
@@ -27,6 +30,12 @@ jobs:
       - id: pages
         uses: actions/configure-pages@v5
       - run: npm ci
+      - name: Fetch Spotify top tracks
+        run: node scripts/spotify-top.mjs
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
+          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
       - run: npm run build
         env:
           # "/Personal-Website/" for a project repo, "/" for a <username>.github.io repo.

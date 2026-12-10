@@ -84,11 +84,13 @@ export interface Entry extends Drafty {
   artist?: string;
   dates?: string;
   location?: string;
-  /** One or two sentences shown on the album tracklist. */
-  summary: string;
+  /** One or two sentences: the Overview card, or the first lyric. Optional for "journal" albums. */
+  summary?: string;
   /** Bullet points: what you built, found, or contributed. */
   highlights?: string[];
-  /** Paragraphs for the Description card (albums with detailStyle "overview"). */
+  /** "Why I built it": paragraphs shown between Overview and Description. Optional. */
+  motivation?: string[];
+  /** Paragraphs for the Description card ("overview" albums) or the Reflection card ("journal" albums). */
   description?: string[];
   /** Free-form sections: Context, Architecture, Results, Lessons… */
   sections?: { heading: string; body: string[] }[];
@@ -112,7 +114,7 @@ export interface Album {
    * "overview": an Overview card (summary) and a Description card
    * (`description` paragraphs, then highlights as bullets).
    */
-  detailStyle?: "lyrics" | "overview";
+  detailStyle?: "lyrics" | "overview" | "journal";
   entries: Entry[];
 }
 

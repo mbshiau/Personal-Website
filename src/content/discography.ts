@@ -27,7 +27,7 @@ export const discography: Album[] = [
         highlights: [
           "Teach data structures, recursion, and object-oriented programming to 500+ students.",
           "Lead weekly recitations for 25+ students to reinforce course concepts.",
-          "Facilitate hands-on labs of 5 students, introducing AI concepts and tools through interactive, exploratory activities.",
+          "Facilitate hands-on labs, introducing AI concepts and tools through interactive, exploratory activities.",
           "Host office hours and small group sessions to help students with homework and prepare for quizzes.",
         ],
         tools: ["Python", "Data structures", "Recursion", "Object-oriented programming", "Teaching & mentoring", "Communication"],
@@ -56,7 +56,7 @@ export const discography: Album[] = [
         title: "Pre-College Resident Assistant",
         org: "CMU Pre-College",
         role: "Resident Assistant",
-        dates: "Summer 2026",
+        dates: "June 2026 - Aug 2026",
         location: "Pittsburgh, PA",
         summary: "I was a Resident Assistant for Carnegie Mellon's Pre-College summer program.",
         // TODO: add 2–4 bullets for the Description card, e.g. how many students, what you ran.
@@ -94,7 +94,7 @@ export const discography: Album[] = [
         role: "AI for Intelligent Tutoring Systems Research Assistant",
         dates: "May 2026 – Present",
         location: "Pittsburgh, PA",
-        summary: "I evaluate how well LLM-supported Socratic tutoring works with K-12 students, and build the LLM pipelines that analyze student-tutor conversations.",
+        summary: "I evaluate how well LLM-supported Socratic tutoring works with K-12 students. Since manual labeling of conversations is inefficient, we are building LLM pipelines that can accurately analyze student-tutor conversations.",
         highlights: [
           "Rigorously evaluated LLM-supported Socratic dialogue performance with K-12 students across 10+ dimensions.",
           "Modified and extended a multi-model LLM pipeline calling the OpenAI, Gemini, and Anthropic REST APIs to automatically code 700+ student-tutor conversations.",
@@ -121,6 +121,11 @@ export const discography: Album[] = [
         org: "VerifyVault",
         artist: "AI-powered political fact-checking",
         summary: "An AI-powered political fact-checking platform that detects claims and verifies them across 25+ curated sources.",
+        // "Why I built it": write 2-3 sentences between the quotes. Add more
+        // quoted strings, separated by commas, for extra paragraphs. Left empty, the card stays hidden.
+        motivation: [
+          "Regular, everyday people do not have the time to sit down and watch hour long debates, let alone keep track of what their politicians are saying. To resolve this, I developed VerifyVault so users can input any form of political speech and see what their politicans are saying and what sources support/reject their claims.",
+        ],
         highlights: [
           "Lets users fact-check political text, videos, and social media links through one unified AI analysis system.",
           "Improved retrieval relevance by 60× by fixing a bug that returned irrelevant sources for complex claims.",
@@ -136,6 +141,11 @@ export const discography: Album[] = [
         org: "2026 Midterm Forecast",
         artist: "Election forecasting model",
         summary: "A full-stack forecasting model for the 2026 midterms, running 10,000 Monte Carlo simulations across 500+ races.",
+        // "Why I built it": write 2-3 sentences between the quotes. Add more
+        // quoted strings, separated by commas, for extra paragraphs. Left empty, the card stays hidden.
+        motivation: [
+          "Inspired by Nate Silver's 538 model (rip) and VoteHub, I wanted to create my own projection model for the upcoming midterm elections. I added my own touches, like an information hub for each race, so users can see what's trending in each election and how that corresponds to changes in the model.",
+        ],
         highlights: [
           "Built resilient data pipelines that scrape 4 live data sources, with automated forecast updates twice a day.",
           "Wrote a 275+ test pytest suite to verify forecast accuracy, data reliability, and API consistency across edge cases and updates.",
@@ -151,15 +161,39 @@ export const discography: Album[] = [
     id: "cmu",
     title: "Life at CMU",
     kind: "Album",
-    description: "University experiences, communities, and memorable moments.",
+    description: "One song per semester: classes, people, and everything in between.",
     art: { from: "#c41230", to: "#3b0510", pattern: "wave", label: "CMU" },
+    detailStyle: "journal",
+    // Each semester is a song. Write your reflection in `description`: one
+    // quoted string per paragraph, separated by commas. Use curly quotes (“ ”)
+    // or \" inside your text. Left empty, the page says "Reflection coming soon."
     entries: [
       {
-        id: "sample-club",
-        title: "Club or Community",
-        role: "Member → Officer",
-        dates: "2024 – Present",
-        summary: "What the group is and what you do there.",
+        id: "fall-2025",
+        title: "Fall 2025",
+        dates: "Aug – Dec 2025",
+        description: [
+          "",
+        ],
+        art: { from: "#c2571a", to: "#3a1606", pattern: "wave", label: "F25" },
+      },
+      {
+        id: "spring-2026",
+        title: "Spring 2026",
+        dates: "Jan – May 2026",
+        description: [
+          "",
+        ],
+        art: { from: "#3f9a5c", to: "#0f2e1a", pattern: "dots", label: "S26" },
+      },
+      {
+        id: "fall-2026",
+        title: "Fall 2026",
+        dates: "Aug – Dec 2026",
+        description: [
+          "",
+        ],
+        art: { from: "#b8322a", to: "#3a0a08", pattern: "rings", label: "F26" },
       },
     ],
   },
