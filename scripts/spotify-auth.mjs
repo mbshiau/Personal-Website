@@ -1,10 +1,4 @@
-// One-time setup: prints the Spotify refresh token that the deploy uses to
-// read your top tracks. Run it on your own computer:
-//
-//   SPOTIFY_CLIENT_ID=51b3bbc6559241b89f0306a8f2fd917f SPOTIFY_CLIENT_SECRET=43fbaeb9ef3444958d32fae9c700e9b0 node scripts/spotify-auth.mjs
-//
-// Then paste the printed token into GitHub as the SPOTIFY_REFRESH_TOKEN secret.
-// Never commit the token or the client secret.
+
 import { createServer } from "node:http";
 import { execFile } from "node:child_process";
 import { randomBytes } from "node:crypto";
