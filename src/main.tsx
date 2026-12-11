@@ -6,7 +6,6 @@ import { AlbumPage } from "./pages/AlbumPage";
 import { EntryPage } from "./pages/EntryPage";
 import { Home } from "./pages/Home";
 import { NotFound } from "./pages/NotFound";
-import { PopularPage } from "./pages/PopularPage";
 import "./index.css";
 
 const router = createBrowserRouter([
@@ -16,7 +15,6 @@ const router = createBrowserRouter([
       { path: "/", element: <Home /> },
       { path: "/album/:albumId", element: <AlbumPage /> },
       { path: "/album/:albumId/:entryId", element: <EntryPage /> },
-      { path: "/popular/:id", element: <PopularPage /> },
       { path: "*", element: <NotFound /> },
     ],
   },

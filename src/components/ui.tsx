@@ -93,13 +93,13 @@ export function ProfileLinks({ links }: { links: Profile["links"] }) {
 
 /** A row in a Spotify-style tracklist. The whole row is the link. */
 export function TrackRow({
-  to, index, art, title, subtitle, meta, draft,
-}: { to: string; index: number; art?: Art; title: string; subtitle?: string; meta?: string; draft?: boolean }) {
+  to, index, art, title, subtitle, dates, meta, draft,
+}: { to: string; index: number; art?: Art; title: string; subtitle?: string; dates?: string; meta?: string; draft?: boolean }) {
   return (
     <li>
       <Link
         to={to}
-        className="group grid grid-cols-[1.5rem_auto_1fr] items-center gap-4 rounded-md px-3 py-2 transition-colors hover:bg-white/10 focus-visible:bg-white/10 sm:grid-cols-[1.5rem_auto_1fr_auto]"
+        className="group grid grid-cols-[1.5rem_auto_1fr] items-center gap-4 rounded-md px-3 py-2 transition-colors hover:bg-white/10 focus-visible:bg-white/10 sm:grid-cols-[1.5rem_auto_1fr_11rem_9rem]"
       >
         <span className="relative text-right text-muted tabular-nums">
           <span className="group-hover:invisible group-focus-visible:invisible">{index}</span>
@@ -113,7 +113,8 @@ export function TrackRow({
           </span>
           {subtitle && <span className="block truncate text-sm text-muted">{subtitle}</span>}
         </span>
-        {meta && <span className="hidden text-sm text-muted sm:block">{meta}</span>}
+        <span className="hidden truncate text-sm text-muted sm:block">{dates}</span>
+        <span className="hidden truncate text-right text-sm text-muted sm:block">{meta}</span>
       </Link>
     </li>
   );

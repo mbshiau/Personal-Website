@@ -82,7 +82,7 @@ export const discography: Album[] = [
         highlights: [
           "Tutored 10+ high school students in SAT Math, SAT Reading, and AP Calculus AB.",
           "Designed custom worksheets targeting specific SAT topics.",
-          "Maintained a 5/5 star rating on the platform.",
+          "Maintained a 5/5 star rating across 150+ sessions",
         ],
         tools: ["SAT prep", "AP Calculus AB", "Tutoring"],
         art: { image: "/images/work/varsity-tutors.jpg", from: "#7a9a1a", to: "#2a3308" },
@@ -133,7 +133,7 @@ export const discography: Album[] = [
         title: "VerifyVault",
         org: "VerifyVault",
         artist: "AI-powered political fact-checking",
-        summary: "An AI-powered political fact-checking platform that detects claims and verifies them across 25+ curated sources.",
+        summary: "An AI-enhanced political fact-checking platform that detects claims and verifies them across 25+ curated sources.",
         // "Why I built it": write 2-3 sentences between the quotes. Add more
         // quoted strings, separated by commas, for extra paragraphs. Left empty, the card stays hidden.
         motivation: [
@@ -184,6 +184,7 @@ export const discography: Album[] = [
       {
         id: "fall-2025",
         title: "Fall 2025",
+        artist: "new beginnings",
         dates: "Aug – Dec 2025",
         description: [
           "",
@@ -193,6 +194,7 @@ export const discography: Album[] = [
       {
         id: "spring-2026",
         title: "Spring 2026",
+        artist: "snowed in",
         dates: "Jan – May 2026",
         description: [
           "",
@@ -202,6 +204,7 @@ export const discography: Album[] = [
       {
         id: "fall-2026",
         title: "Fall 2026",
+        artist: "lost in the haze",
         dates: "Aug – Dec 2026",
         description: [
           "",

@@ -143,12 +143,13 @@ export function Home() {
             <ol className="max-w-4xl">
               {popular.map((item, i) => (
                 <TrackRow
-                  key={item.id}
-                  to={`/popular/${item.id}`}
+                  key={item.key}
+                  to={item.to}
                   index={i + 1}
                   art={item.art}
                   title={item.title}
                   subtitle={item.subtitle}
+                  dates={item.dates}
                   meta={item.meta}
                   draft={item.draft}
                 />

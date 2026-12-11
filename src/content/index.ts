@@ -15,7 +15,6 @@ export const showDrafts =
 const live = <T extends Drafty>(items: T[]) =>
   showDrafts ? items : items.filter((item) => !item.draft);
 
-export const popular = live(allPopular);
 
 export const albums = allAlbums
   .map((album) => ({ ...album, entries: live(album.entries) }))
@@ -28,4 +27,23 @@ export const rotation = spotifyTop.length > 0 ? spotifyTop : live(songs);
 export const friends = live(allFriends);
 
 export const findAlbum = (id?: string) => albums.find((a) => a.id === id);
-export const findPopular = (id?: string) => popular.find((p) => p.id === id);
+
+/** Popular rows, resolved to live songs. A row whose song is missing or a hidden draft is skipped. */
+export const popular = allPopular.flatMap((ref) => {
+  const album = albums.find((a) => a.id === ref.album);
+  const entry = album?.entries.find((e) => e.id === ref.song);
+  if (!album || !entry) {
+    if (import.meta.env.DEV) console.warn(`popular.ts: no song "${ref.song}" in album "${ref.album}"`);
+    return [];
+  }
+  return [{
+    key: `${album.id}/${entry.id}`,
+    to: `/album/${album.id}?track=${entry.id}`,
+    title: entry.org ?? entry.title,
+    subtitle: entry.role ?? entry.artist ?? album.title,
+    dates: entry.dates,
+    meta: ref.meta ?? album.title,
+    art: entry.art ?? { ...album.art, label: undefined },
+    draft: entry.draft,
+  }];
+});

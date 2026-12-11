@@ -58,15 +58,13 @@ export interface Profile {
   }[];
 }
 
-export interface PopularItem extends Drafty {
-  id: string;
-  title: string;
-  subtitle: string;
-  /** The tongue-in-cheek "plays" column. */
+export interface PopularItem {
+  /** Album id from discography.ts, e.g. "work". */
+  album: string;
+  /** Song (entry) id inside that album, e.g. "epifocus". */
+  song: string;
+  /** Optional right-hand column; defaults to the album title. */
   meta?: string;
-  art: Art;
-  /** Paragraphs for the detail page. */
-  body: string[];
 }
 
 /**

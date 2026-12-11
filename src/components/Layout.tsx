@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useState } from "react";
-import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from "react-router";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Link, Outlet, ScrollRestoration, useLocation, useNavigate, useNavigationType } from "react-router";
 import { profile } from "../content";
 import { useBarState, useHeroScroll, BarProvider } from "./bar";
 import { BackIcon, PlayIcon } from "./Icons";
@@ -63,7 +63,7 @@ function TopBar() {
         <div className="ml-auto hidden gap-1 text-sm font-semibold text-white/80 sm:flex">
           <Link to="/#popular" className="rounded-full px-3 py-1 transition hover:bg-white/10 hover:text-white">Popular</Link>
           <Link to="/#discography" className="rounded-full px-3 py-1 transition hover:bg-white/10 hover:text-white">Discography</Link>
-          <Link to="/#on-rotation" className="rounded-full px-3 py-1 transition hover:bg-white/10 hover:text-white">Interests</Link>
+          <Link to="/#favorite-books" className="rounded-full px-3 py-1 transition hover:bg-white/10 hover:text-white">Favorites</Link>
         </div>
       </nav>
     </div>
@@ -81,14 +81,23 @@ function MiniPlay({ to, label, hidden }: { to: string; label: string; hidden: bo
   );
 }
 
-/** Scrolls to #hash targets after client-side navigation (e.g. /album/x → /#discography). */
+/**
+ * Scrolls to #hash targets after clicking a link (e.g. /album/x → /#discography)
+ * and on first load. Skipped on back/forward, so ScrollRestoration can return
+ * you to exactly where you were instead of jumping to the old #section.
+ */
 function HashScroll() {
-  const { hash, pathname } = useLocation();
+  const { hash, pathname, key } = useLocation();
+  const navType = useNavigationType();
+  const firstRun = useRef(true);
   useEffect(() => {
+    const isFirst = firstRun.current;
+    firstRun.current = false;
     if (!hash) return;
+    if (navType === "POP" && !isFirst) return;
     const el = document.getElementById(decodeURIComponent(hash.slice(1)));
     el?.scrollIntoView();
-  }, [hash, pathname]);
+  }, [hash, pathname, key, navType]);
   return null;
 }
 
