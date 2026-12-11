@@ -7,7 +7,7 @@ import { asset } from "../lib/asset";
 
 export function useTitle(title?: string) {
   useEffect(() => {
-    document.title = title ? `${title} · Mark` : "Mark";
+    document.title = title ? `${title} · Mark Shiau` : "Mark Shiau";
   }, [title]);
 }
 

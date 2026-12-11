@@ -181,7 +181,7 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
         <Card title="Reflection" className="" style={tinted}>
           {entry.description?.some((p) => p.trim()) ? (
             <div className="space-y-4 text-[1.05rem] leading-relaxed text-white/90">
-              {entry.description.filter((p) => p.trim()).map((p, i) => <p key={i}>{p}</p>)}
+              {entry.description.filter((p) => p.trim()).map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)}
             </div>
           ) : (
             <p className="text-white/60">Reflection coming soon.</p>
@@ -191,20 +191,20 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
         <>
           {entry.summary && (
             <Card title="Overview" className="" style={tinted}>
-              <p className="text-xl leading-snug font-bold tracking-tight sm:text-2xl">{entry.summary}</p>
+              <p className="text-xl leading-snug font-bold tracking-tight whitespace-pre-line sm:text-2xl">{entry.summary}</p>
             </Card>
           )}
           {entry.motivation?.some((p) => p.trim()) && (
             <Card title="Why I built it">
               <div className="space-y-3 leading-relaxed text-white/85">
-                {entry.motivation.filter((p) => p.trim()).map((p, i) => <p key={i}>{p}</p>)}
+                {entry.motivation.filter((p) => p.trim()).map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)}
               </div>
             </Card>
           )}
           {(entry.description?.length || entry.highlights?.length) ? (
-            <Card title="Description">
+            <Card title={album.descriptionTitle ?? "Description"}>
               <div className="space-y-3 leading-relaxed text-white/85">
-                {entry.description?.map((p, i) => <p key={i}>{p}</p>)}
+                {entry.description?.map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)}
               </div>
               {entry.highlights && entry.highlights.length > 0 && (
                 <ul className={`space-y-2.5 ${entry.description?.length ? "mt-4" : ""}`}>
@@ -231,7 +231,7 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
       ) : (
         <Card title="Lyrics" className="" style={tinted}>
           <div className="space-y-4 text-2xl leading-snug font-bold tracking-tight sm:text-[1.7rem]">
-            {lyrics.map((line, i) => <p key={i}>{line}</p>)}
+            {lyrics.map((line, i) => <p key={i} className="whitespace-pre-line">{line}</p>)}
           </div>
         </Card>
       )}
@@ -239,7 +239,7 @@ function SongDetails({ album, entry, index, onPick }: { album: Album; entry: Ent
       {entry.sections?.map((s) => (
         <Card key={s.heading} title={s.heading}>
           <div className="space-y-3 leading-relaxed text-white/80">
-            {s.body.map((p, i) => <p key={i}>{p}</p>)}
+            {s.body.map((p, i) => <p key={i} className="whitespace-pre-line">{p}</p>)}
           </div>
         </Card>
       ))}

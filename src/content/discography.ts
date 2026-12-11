@@ -23,12 +23,14 @@ export const discography: Album[] = [
         role: "15-112 Teaching Assistant",
         dates: "Aug 2026 – Present",
         location: "Pittsburgh, PA",
-        summary: "I'm a TA for 15-112, CMU's Fundamentals of Programming course, teaching 500+ students in Python.",
+        summary: "I'm a TA for 15-112, CMU's Fundamentals of Programming course, teaching 500+ students in Python.\n\n Having taken this course as a high schooler through CMU's pre-college programs, I really enjoyed the the concepts and gained a lot of valuable skills. So to TA a course where many students are programming for the first time in hopes of giving them the same amazing experiences I enjoyed is truly a privilege.",
         highlights: [
           "Teach data structures, recursion, and object-oriented programming to 500+ students.",
           "Lead weekly recitations for 25+ students to reinforce course concepts.",
           "Facilitate hands-on labs, introducing AI concepts and tools through interactive, exploratory activities.",
           "Host office hours and small group sessions to help students with homework and prepare for quizzes.",
+          "Evalauate and grade quizzes, exams, and projects, providing fair and construtive feedback",
+          "Mentor 10+ students in developing their own personal projects"
         ],
         tools: ["Python", "Data structures", "Recursion", "Object-oriented programming", "Teaching & mentoring", "Communication"],
         links: [{ label: "15-112 course site", href: "https://www.cs.cmu.edu/~112/" }],
@@ -40,15 +42,17 @@ export const discography: Album[] = [
         org: "EpiFocus LLC",
         role: "Data and Software Engineering Intern",
         dates: "May 2026 – Aug 2026",
-        summary: "I built data pipelines and analysis tools for physiological recordings from epilepsy mouse models.",
+        summary: "As an data/software engineer at EpiFocus, I helped manage and analyze their raw data from physicological mouse models. I built data pipelines and analysis tools to steer their research centering around how heart-rate variability can predict seizure events and reduce sudden death from epilepsy (SUDEP).",
         highlights: [
           "Engineered an ETL data pipeline to process and manage 50+ six-hour recordings from physiological mouse models.",
           "Automated physiological data processing: removing recording artifacts, extracting relationships, and organizing files.",
           "Developed an ECG analysis tool that detects 230,000+ heartbeats per recording and calculates heart rate variability metrics.",
           "Scaled the analysis to batch process 30+ epilepsy mouse models, generating CSV reports and time-series visualizations to identify autonomic dysfunction during seizures.",
+          "Expanded and combined the heart rate variability analysis with respiratory rate variability to model epileptic events",
         ],
         // Skills drawn from the resume bullets; add the libraries you used (e.g. Python, pandas, SciPy).
         tools: ["Python", "NumPy", "Pandas", "Scipy", "Matplotlib", "ETL pipelines", "Time-series visualization"],
+        links: [{ label: "EpiFocus Website", href: "https://www.epifocus.org/" }],
         art: { image: "/images/work/epifocus.jpg", from: "#1f6a9a", to: "#0b2440" },
       },
       {
@@ -94,7 +98,7 @@ export const discography: Album[] = [
         role: "AI for Intelligent Tutoring Systems Research Assistant",
         dates: "May 2026 – Present",
         location: "Pittsburgh, PA",
-        summary: "I evaluate how well LLM-supported Socratic tutoring works with K-12 students. Since manual labeling of conversations is inefficient, we are building LLM pipelines that can accurately analyze student-tutor conversations.",
+        summary: "I wanted to combine my interests in teaching and data analysis, so I joined the McLearn Lab! \n\n I evaluate how well LLM-supported Socratic tutoring works with K-12 students in teaching mathematics. Since manual labeling of conversations is inefficient, we are building LLM pipelines that can accurately analyze student-tutor conversations. \n\n So I deal with LLMs from two fronts: one is analyzing the conversations of LLM tutors and the other is developing the infrastructure needed for the \"LLM-as-a-judge\" approach in analyzing data.",
         highlights: [
           "Rigorously evaluated LLM-supported Socratic dialogue performance with K-12 students across 10+ dimensions.",
           "Modified and extended a multi-model LLM pipeline calling the OpenAI, Gemini, and Anthropic REST APIs to automatically code 700+ student-tutor conversations.",
@@ -103,6 +107,7 @@ export const discography: Album[] = [
           "Built evaluation scripts to measure agreement, consistency, cost, and latency across workflows.",
         ],
         tools: ["Python", "OpenAI API", "Gemini API", "Anthropic API", "Cohen's kappa"],
+        links: [{ label: "McLearn Lab", href: "https://www.cs.cmu.edu/~bmclaren/mclearnlab/" }],
         art: { image: "/images/research/its.jpg", from: "#1e7fd0", to: "#0a1a3a" },
       },
     ],
@@ -114,6 +119,7 @@ export const discography: Album[] = [
     description: "Personal, academic, and technical projects.",
     art: { from: "#e0603a", to: "#4a160a", pattern: "grid", label: "BUILD" },
     detailStyle: "overview",
+    descriptionTitle: "Highlights",
     entries: [
       {
         id: "verifyvault",
@@ -124,7 +130,7 @@ export const discography: Album[] = [
         // "Why I built it": write 2-3 sentences between the quotes. Add more
         // quoted strings, separated by commas, for extra paragraphs. Left empty, the card stays hidden.
         motivation: [
-          "Regular, everyday people do not have the time to sit down and watch hour long debates, let alone keep track of what their politicians are saying. To resolve this, I developed VerifyVault so users can input any form of political speech and see what their politicans are saying and what sources support/reject their claims.",
+          "Regular, everyday people do not have the time to sit down and watch hours worth of debates and speeches, let alone keep track of what their politicians are saying. To resolve this, I developed VerifyVault, where users can input any form of political speech to see what their politicans are saying along with the sources that support/reject their claims.",
         ],
         highlights: [
           "Lets users fact-check political text, videos, and social media links through one unified AI analysis system.",
@@ -175,7 +181,7 @@ export const discography: Album[] = [
         description: [
           "",
         ],
-        art: { from: "#c2571a", to: "#3a1606", pattern: "wave", label: "F25" },
+        art: { image: "/images/cmu/fall-2025.jpg", from: "#c8693a", to: "#3a1a0c" },
       },
       {
         id: "spring-2026",
@@ -184,7 +190,7 @@ export const discography: Album[] = [
         description: [
           "",
         ],
-        art: { from: "#3f9a5c", to: "#0f2e1a", pattern: "dots", label: "S26" },
+        art: { image: "/images/cmu/spring-2026.jpg", from: "#7a6a64", to: "#1e1a1a" },
       },
       {
         id: "fall-2026",
@@ -193,7 +199,7 @@ export const discography: Album[] = [
         description: [
           "",
         ],
-        art: { from: "#b8322a", to: "#3a0a08", pattern: "rings", label: "F26" },
+        art: { image: "/images/cmu/fall-2026.jpg", from: "#a2487a", to: "#2a1030" },
       },
     ],
   },

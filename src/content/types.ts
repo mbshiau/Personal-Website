@@ -115,6 +115,8 @@ export interface Album {
    * (`description` paragraphs, then highlights as bullets).
    */
   detailStyle?: "lyrics" | "overview" | "journal";
+  /** Heading for the Description card on "overview" albums. Defaults to "Description". */
+  descriptionTitle?: string;
   entries: Entry[];
 }
 
