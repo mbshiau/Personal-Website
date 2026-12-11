@@ -60,11 +60,15 @@ export const discography: Album[] = [
         title: "Pre-College Resident Assistant",
         org: "CMU Pre-College",
         role: "Resident Assistant",
-        dates: "June 2026 - Aug 2026",
+        dates: "Jun – Aug 2026",
         location: "Pittsburgh, PA",
         summary: "I was a Resident Assistant for Carnegie Mellon's Pre-College summer program.",
-        // TODO: add 2–4 bullets for the Description card, e.g. how many students, what you ran.
-        highlights: [],
+        highlights: [
+          "Led a tennis club for Pre-College students, coordinating meetings and managing equipment.",
+          "Planned and hosted weekly floor events to build community among residents.",
+          "Ran nightly curfew check-ins for residents.",
+          "Conducted scheduled building walkthroughs to check safety, security, and policy compliance.",
+        ],
         tools: ["Crisis-Management", "Mediation", "Leadership", "Communication"],
         art: { image: "/images/work/cmu-precollege.jpg", from: "#2b3a8f", to: "#0e1433" },
       },
@@ -75,8 +79,11 @@ export const discography: Album[] = [
         role: "SAT & AP Calculus AB Tutor",
         dates: "Sep 2025 – Jul 2026",
         summary: "I tutored students in SAT prep and AP Calculus AB through Varsity Tutors.",
-        // TODO: add 2–4 bullets for the Description card, e.g. number of students, score improvements.
-        highlights: [],
+        highlights: [
+          "Tutored 10+ high school students in SAT Math, SAT Reading, and AP Calculus AB.",
+          "Designed custom worksheets targeting specific SAT topics.",
+          "Maintained a 5/5 star rating on the platform.",
+        ],
         tools: ["SAT prep", "AP Calculus AB", "Tutoring"],
         art: { image: "/images/work/varsity-tutors.jpg", from: "#7a9a1a", to: "#2a3308" },
       },
@@ -98,7 +105,7 @@ export const discography: Album[] = [
         role: "AI for Intelligent Tutoring Systems Research Assistant",
         dates: "May 2026 – Present",
         location: "Pittsburgh, PA",
-        summary: "I wanted to combine my interests in teaching and data analysis, so I joined the McLearn Lab! \n\n I evaluate how well LLM-supported Socratic tutoring works with K-12 students in teaching mathematics. Since manual labeling of conversations is inefficient, we are building LLM pipelines that can accurately analyze student-tutor conversations. \n\n So I deal with LLMs from two fronts: one is analyzing the conversations of LLM tutors and the other is developing the infrastructure needed for the \"LLM-as-a-judge\" approach in analyzing data.",
+        summary: "I wanted to combine my interests in teaching and data analysis, so I joined the McLearn Lab! \n\n I evaluate how well LLM-supported Socratic tutoring works with K-12 students in teaching mathematics. Since manual labeling of conversations is inefficient, we are building LLM pipelines that can accurately analyze student-tutor conversations. \n\n So I worked with LLMS on two fronts: one was analyzing the conversations of LLM tutors and the other was developing the infrastructure needed for the \"LLM-as-a-judge\" approach in analyzing data.",
         highlights: [
           "Rigorously evaluated LLM-supported Socratic dialogue performance with K-12 students across 10+ dimensions.",
           "Modified and extended a multi-model LLM pipeline calling the OpenAI, Gemini, and Anthropic REST APIs to automatically code 700+ student-tutor conversations.",

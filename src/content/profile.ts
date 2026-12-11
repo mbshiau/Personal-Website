@@ -7,7 +7,7 @@ export const profile: Profile = {
   stat: "Student at Carnegie Mellon University",
   // Links: write [text](https://url) inside a sentence.
   bio: [
-    "Hey! I’m a second year student at Carnegie Mellon studying Statistics and Machine Learning & Artificial Intelligence. I’m currently a teaching assistant for 15-112 ([Fundamentals of Programming](https://www.cs.cmu.edu/~112/)) and research assistant with the McLearn Lab. Feel free to click around to learn a bit more about my experiences, interests, and future endeavors :)",
+    "Hey! I’m a second year student at Carnegie Mellon studying Statistics and Machine Learning & Artificial Intelligence. My interests lie in leveraging data and AI to solve complex societal issues. I’m currently a teaching assistant for 15-112 ([Fundamentals of Programming](https://www.cs.cmu.edu/~112/)) and research assistant with the McLearn Lab. Feel free to click around to learn a bit more about my experiences, interests, and future endeavors :)",
   ],
   // Warm wood tones sampled from the header photo.
   hero: { from: "#4a2f1c", to: "#1a120c", pattern: "rings" },
