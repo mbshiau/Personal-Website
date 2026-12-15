@@ -197,7 +197,7 @@ export const discography: Album[] = [
         artist: "new beginnings",
         dates: "Aug – Dec 2025",
         description: [
-          "",
+          "This was definitely my favorite semester so far at CMU — I had a great balance of school and social life. I sometimes felt like I had too much free time, but looking back, that gave me room to ease into college life, find my people, and explore clubs.",
         ],
         art: { image: "/images/cmu/fall-2025.jpg", from: "#c8693a", to: "#3a1a0c" },
       },
@@ -207,7 +207,7 @@ export const discography: Album[] = [
         artist: "snowed in",
         dates: "Jan – May 2026",
         description: [
-          "",
+          "This semester chewed me up and spit me out. I was constantly working on programming assignments for 122 and 150 and had little time for finding my own interests outside of academics.",
         ],
         art: { image: "/images/cmu/spring-2026.jpg", from: "#7a6a64", to: "#1e1a1a" },
       },
@@ -217,7 +217,7 @@ export const discography: Album[] = [
         artist: "lost in the haze",
         dates: "Aug – Dec 2026",
         description: [
-          "",
+          "I think the workload last semester prepared me for what I was about to face this semester. But somehow this semester still ended up being worse, in part because I was taking 59 units (compared to 48 my first semester and 44 my second semester) and TAing 112. Academically, mentally, and physically I hope I never have to experience another semester like this. But it showed me how much I can handle, and I'm proud I made it through.",
         ],
         art: { image: "/images/cmu/fall-2026.jpg", from: "#a2487a", to: "#2a1030" },
       },
@@ -241,7 +241,7 @@ export const discography: Album[] = [
       },
       {
         id: "sample-goal",
-        title: "Something I'm working toward",
+        title: "Long-term Aspirations",
         summary: "A goal, a field you want to explore, or a skill you're building, and why.",
       },
     ],
