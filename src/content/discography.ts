@@ -231,6 +231,15 @@ export const discography: Album[] = [
     art: { from: "#2a2a2a", to: "#000000", pattern: "plain", label: "SOON" },
     entries: [
       {
+        id: "avis-budget-group",
+        title: "Avis Budget Group",
+        org: "Avis Budget Group",
+        role: "AI Enablement Intern",
+        dates: "Summer 2027",
+        summary: "Joining Avis Budget Group as an AI Enablement Intern this summer.",
+        art: { image: "/images/future/avis.jpg", from: "#c8102e", to: "#1a0508" },
+      },
+      {
         id: "sample-goal",
         title: "Something I'm working toward",
         summary: "A goal, a field you want to explore, or a skill you're building, and why.",

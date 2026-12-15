@@ -137,3 +137,9 @@ export interface Friend extends Drafty {
   /** Line under the name. Defaults to "Artist". */
   caption?: string;
 }
+
+export interface SkillGroup {
+  title: string;
+  items: string[];
+  draft?: boolean;
+}

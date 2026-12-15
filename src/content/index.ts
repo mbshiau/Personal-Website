@@ -2,6 +2,7 @@ import { discography as allAlbums } from "./discography";
 import { friends as allFriends } from "./friends";
 import { favoriteBooks, reading, songs, watching } from "./media";
 import { popular as allPopular } from "./popular";
+import { skills as allSkills } from "./skills";
 import { spotifyTop } from "./spotify.generated";
 import type { Drafty } from "./types";
 
@@ -25,6 +26,7 @@ export const books = live(favoriteBooks);
 /** Your Spotify top 5 when the deploy fetched it; otherwise the hand-picked songs. */
 export const rotation = spotifyTop.length > 0 ? spotifyTop : live(songs);
 export const friends = live(allFriends);
+export const skills = live(allSkills).filter((g) => g.items.length > 0);
 
 export const findAlbum = (id?: string) => albums.find((a) => a.id === id);
 

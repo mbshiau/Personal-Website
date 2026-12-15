@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import { useBar, useHeroScroll } from "../components/bar";
-import { albums, books, current, friends, popular, profile, rotation, type MediaItem } from "../content";
+import { albums, books, current, friends, popular, profile, rotation, skills, type MediaItem } from "../content";
 import { Cover } from "../components/Cover";
 import { VerifiedIcon } from "../components/Icons";
 import { asset, assetSrcSet } from "../lib/asset";
@@ -163,6 +163,23 @@ export function Home() {
             <CardGrid>
               {albums.map((album) => <AlbumCard key={album.id} album={album} />)}
             </CardGrid>
+          </Section>
+        )}
+
+        {skills.length > 0 && (
+          <Section id="skills" title="Skills">
+            <div className="divide-y divide-white/10 rounded-xl border border-white/10 bg-surface px-5 sm:px-6">
+              {skills.map((group) => (
+                <div key={group.title} className="py-5">
+                  <h3 className="mb-3 text-lg font-bold">{group.title}</h3>
+                  <ul className="flex flex-wrap gap-2">
+                    {group.items.map((item) => (
+                      <li key={item} className="rounded-full bg-white/10 px-3.5 py-1.5 text-sm font-medium">{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </Section>
         )}
 
