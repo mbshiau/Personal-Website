@@ -38,7 +38,7 @@ jobs:
           SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
       - run: npm run build
         env:
-          # "/Personal-Website/" for a project repo, "/" for a <username>.github.io repo.
+          # "/" for a <username>.github.io repo (this one), "/<repo>/" for a project repo.
           BASE_PATH: ${{ steps.pages.outputs.base_path }}/
       - uses: actions/upload-pages-artifact@v3
         with:

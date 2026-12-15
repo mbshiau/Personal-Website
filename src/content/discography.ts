@@ -15,6 +15,7 @@ export const discography: Album[] = [
     description: "Internships and professional roles.",
     art: { from: "#1ed760", to: "#0a4a24", pattern: "stripes", label: "WORK" },
     detailStyle: "overview",
+    descriptionTitle: "Highlights",
     entries: [
       {
         id: "15-112-ta",
@@ -96,6 +97,7 @@ export const discography: Album[] = [
     description: "Research experiences and academic collaborations.",
     art: { from: "#6c4fd6", to: "#1c1240", pattern: "dots", label: "LAB" },
     detailStyle: "overview",
+    descriptionTitle: "Highlights",
     entries: [
       {
         id: "mclearn-lab",
@@ -116,16 +118,6 @@ export const discography: Album[] = [
         tools: ["Python", "OpenAI API", "Gemini API", "Anthropic API", "Cohen's kappa"],
         links: [{ label: "McLearn Lab", href: "https://www.cs.cmu.edu/~bmclaren/mclearnlab/" }],
         art: { image: "/images/research/its.jpg", from: "#1e7fd0", to: "#0a1a3a" },
-      },
-      {
-        id: "social-ai-group",
-        title: "Social AI Group",
-        org: "Social AI Group",
-        artist: "Human-Computer Interaction Institute, CMU",
-        role: "Research Assistant",
-        dates: "Jan 2027 – Present",
-        summary: "I've been increasingly interested in how to apply AI to serve the interests of the people. I will be investigating how AI can help increase civic participation.",
-        art: { image: "/images/research/social-ai.jpg", from: "#7a3fd0", to: "#24104a" },
       },
     ],
   },
@@ -238,6 +230,16 @@ export const discography: Album[] = [
         dates: "Summer 2027",
         summary: "Joining Avis Budget Group as an AI Enablement Intern this summer.",
         art: { image: "/images/future/avis.jpg", from: "#c8102e", to: "#1a0508" },
+      },
+      {
+        id: "social-ai-group",
+        title: "Social AI Group",
+        org: "Social AI Group",
+        artist: "Human-Computer Interaction Institute, CMU",
+        role: "Research Assistant",
+        dates: "Jan 2027 – Present",
+        summary: "I've been increasingly interested in how to apply AI to serve the interests of the people. I will be investigating how AI can help increase civic participation next semester.",
+        art: { image: "/images/research/social-ai.jpg", from: "#7a3fd0", to: "#24104a" },
       },
       {
         id: "sample-goal",

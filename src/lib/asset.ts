@@ -1,7 +1,7 @@
 /**
  * Prefixes site-relative paths ("/images/x.jpg") with the deploy base, so the
  * site works both at a domain root and under a subfolder such as
- * https://mbshiau.github.io/Personal-Website/. Full URLs and mailto: pass through.
+ * https://mbshiau.github.io/. Full URLs and mailto: pass through.
  */
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
